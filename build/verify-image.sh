@@ -55,6 +55,9 @@ done
 ls /usr/lib/sogo/scripts/sql-*.sh >/dev/null 2>&1 || err "sql-*.sh helper scripts missing"
 [ -n "$(ls -A /usr/lib/GNUstep/SOGo/WebServerResources/ 2>/dev/null)" ] \
     || err "WebServerResources (web UI assets) empty"
+# sogod aborts at startup (WOContextClass null) when this file is not found
+[ -f /usr/lib/GNUstep/Libraries/Resources/NGObjWeb/Defaults.plist ] \
+    || err "NGObjWeb Defaults.plist missing from Libraries/Resources"
 
 # 5. Runtime user + directories
 id sogo >/dev/null 2>&1 || err "sogo system user missing"

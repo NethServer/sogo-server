@@ -41,8 +41,11 @@ sed 's@NSBIG5StringEncoding@NSBig5StringEncoding@g'         -i sope-mime/NGMime/
 sed 's@NSGB2312StringEncoding@NSHZ_GB_2312StringEncoding@g' -i sope-mime/NGMime/NGMimeType.m
 ./configure --with-gnustep --disable-strip --disable-debug
 make
-make install                       # into / so SOGo can link against it
-make install DESTDIR=/staging      # staged tree
+# gnustep-make 2.9.4 points GNUSTEP_RESOURCES at /usr/share, but NGObjWeb still
+# looks up Defaults.plist in Libraries/Resources/NGObjWeb and sogod dies without it
+ngobjweb_dir='$(GNUSTEP_LIBRARY)/Libraries/Resources/NGObjWeb'
+make install SOPE_NGOBJWEB="${ngobjweb_dir}"                    # into / so SOGo can link against it
+make install SOPE_NGOBJWEB="${ngobjweb_dir}" DESTDIR=/staging   # staged tree
 
 # --- 3. SOGo ---------------------------------------------------------------
 cd /build
